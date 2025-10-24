@@ -9,6 +9,29 @@ Write an assembly language program in 8086 to reverse the elements of an array a
 - Personal Computer  
 - DOSbox Software  
 
+## ALGORITHM
+
+### 1.Initialize pointers:
+    Load the DS segment register with the data segment address.
+    Set SI to point to the start of the original array arr.
+    Set DI to point to the start of the target array rev.
+    Set CX to the number of elements in the array (5 in this case).
+
+### 2.Adjust the SI pointer:
+    Add CX to SI to move SI just past the last element of arr.
+    Decrement SI by 1 to point it to the last valid element.
+
+### 3.Reverse loop:
+    Repeat until CX becomes zero:
+    Copy the byte pointed by SI (current element from the end of arr) to AL.
+    Store AL at the position pointed by DI (current position in rev).
+    Decrement SI to move backward through arr.
+    Increment DI to move forward through rev.
+    Decrement CX (handled implicitly by the LOOP instruction).
+
+### 4.Terminate program with interrupt 21h service to exit.
+
+
 ## PROGRAM:
 
 ### Reversing an array:
@@ -59,7 +82,8 @@ END START
 
 ## OUTPUT:
 
-![WhatsApp Image 2025-10-24 at 08 53 56_ce807498](https://github.com/user-attachments/assets/f8360391-3802-41ce-b411-9e5f4ebaf37c)
+<img width="1249" height="748" alt="image" src="https://github.com/user-attachments/assets/a28ab1bc-6ea4-488c-a797-4af36c2f1107" />
+
 
 
 ## RESULT:
